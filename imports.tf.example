@@ -1,0 +1,19 @@
+# Already running these apps in TrueNAS? Adopt them instead of recreating them.
+# Rename to imports.tf, list your existing app names, plan, apply, then delete
+# the file. Every name must match a file in docker_compose_files/services,
+# otherwise plan fails with "Configuration for import target does not exist".
+
+locals {
+  existing_apps = ["whoami", "vaultwarden"]
+}
+
+import {
+  for_each = toset(local.existing_apps)
+  to       = truenas_app.services["${each.value}.yaml"]
+  id       = each.value
+}
+
+import {
+  to = truenas_app.core
+  id = "core"
+}

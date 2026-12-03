@@ -1,0 +1,32 @@
+# Terraform working files and state (state contains every secret in plain text)
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfplan
+tfplan
+
+# Your real settings and credentials
+*.tfvars
+!*.tfvars.example
+backend.hcl
+secrets/*
+!secrets/secrets.example.yaml
+.bitwarden/
+
+# Certificates and keys, wherever they end up
+*.pem
+*.key
+*.crt
+*.pfx
+*.p12
+*.ppk
+id_rsa*
+id_ed25519*
+
+# Editor / OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

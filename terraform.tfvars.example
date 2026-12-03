@@ -1,0 +1,27 @@
+# Copy to terraform.tfvars (gitignored) and edit.
+
+truenas_host     = "truenas.example.lan" # or an IP such as 192.0.2.10
+truenas_username = "terraform"
+truenas_insecure = true # set to false once TrueNAS has a trusted certificate
+
+truenas_api_key_item = "truenas api key terraform"
+
+# Prefix used in the compose files = Bitwarden/Vaultwarden item name
+bitwarden_items = {
+  vaultwarden = "vaultwarden terraform"
+  # gitea     = "gitea terraform"
+  # postgres  = "postgres terraform"
+}
+
+core_app_name        = "core"
+core_healthcheck_url = "" # e.g. "http://192.0.2.20:81/api/"
+
+# Plain values available in every compose file as ${name}
+template_vars = {
+  tz          = "Etc/UTC"
+  puid        = "568" # TrueNAS "apps" user
+  pgid        = "568"
+  apps_path   = "/mnt/CHANGE_ME_pool/apps" # dataset that holds app config/data
+  media_path  = "/mnt/CHANGE_ME_pool/media"
+  base_domain = "example.com"
+}

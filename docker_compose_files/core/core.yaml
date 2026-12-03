@@ -1,0 +1,40 @@
+# Core stack: deployed first, owns every shared Docker network.
+# ADD NEW SHARED NETWORKS HERE. Other stacks reference them with external: true.
+#
+# This file goes through Terraform templatefile():
+#   dollar + {name}         = a Terraform value (template_vars or a Bitwarden item)
+#   two dollars + {NAME}    = left as-is for Docker Compose to resolve
+# (Even comments are templated, so don't write a bare dollar-brace in one.)
+
+networks:
+  proxy:
+    name: proxy
+    driver: bridge
+  vaultwarden-network:
+    name: vaultwarden-network
+    driver: bridge
+    internal: true # no route out except through the proxy
+    ipam:
+      config:
+        - subnet: 172.30.10.0/29 # CHANGE_ME: any private range unused in your network
+          gateway: 172.30.10.1
+
+services:
+  # Any reverse proxy works here (Nginx Proxy Manager, Caddy, Traefik...).
+  # Set core_healthcheck_url to its admin/API URL to gate the other apps on it.
+  proxy:
+    image: jc21/nginx-proxy-manager:latest
+    container_name: proxy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "81:81" # admin UI
+    environment:
+      - TZ=${tz}
+    volumes:
+      - ${apps_path}/proxy/data:/data
+      - ${apps_path}/proxy/letsencrypt:/etc/letsencrypt
+    networks:
+      - proxy
+      - vaultwarden-network

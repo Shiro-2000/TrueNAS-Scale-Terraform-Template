@@ -1,0 +1,21 @@
+# Example with secrets. Needs bitwarden_items = { vaultwarden = "<item name>" }
+# where the item's password is the admin token and its first URI is the public URL.
+networks:
+  vaultwarden-network:
+    name: vaultwarden-network
+    external: true # created by the core stack
+
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    networks:
+      - vaultwarden-network
+    volumes:
+      - ${apps_path}/vaultwarden/data:/data
+    environment:
+      - TZ=${tz}
+      - ADMIN_TOKEN=${vaultwarden_password}
+      - DOMAIN=${vaultwarden_uri}
+      - SIGNUPS_ALLOWED=false
